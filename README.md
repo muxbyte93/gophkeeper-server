@@ -94,3 +94,11 @@ Contributions are welcome! Please submit pull requests or open issues to discuss
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 For more detailed documentation, please refer to the [README](README.md) file in the repository.
+
+## Local HTTPS
+
+Generate a fresh development TLS certificate and private key in the server working directory:
+
+    go run ./cmd/devcert -dir cmd/gophkeeper
+
+The command refuses to overwrite existing files. Start the server from the same directory if using the default server.crt and server.key paths. This certificate is self-signed for localhost and expires after 90 days; for production provide a trusted certificate and separately managed private key. Do not reuse the historical private keys. Existing HTTP defaults are unchanged.
