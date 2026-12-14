@@ -1,3 +1,39 @@
+# GophKeeper — server
+
+[![Portfolio CI](https://github.com/muxbyte93/gophkeeper-server/actions/workflows/portfolio-ci.yml/badge.svg?branch=main)](https://github.com/muxbyte93/gophkeeper-server/actions/workflows/portfolio-ci.yml)
+
+Educational server for encrypted client data, authentication, synchronization and PostgreSQL persistence.
+
+**Stack:** Go · PostgreSQL · JWT · REST
+
+[Portfolio](https://github.com/muxbyte93/muxbyte93) · [CI checks](https://github.com/muxbyte93/gophkeeper-server/actions/workflows/portfolio-ci.yml)
+
+## Architecture
+
+~~~mermaid
+flowchart LR
+    Client --> HTTP[HTTP controllers] --> Storage --> DB[(PostgreSQL)]
+    HTTP --> Auth[Authorization]
+~~~
+
+## Build and verification
+
+The separate Portfolio CI workflow uses GitHub-hosted runners, read-only repository permissions and no deployment credentials.
+
+~~~sh
+go build ./...
+go test ./internal/config ./internal/compress ./internal/authorization -count=1 -timeout=60s
+~~~
+
+## Scope and known limitations
+
+Selected unit tests do not establish production-grade security or a running database deployment. [Companion client](https://github.com/muxbyte93/gophkeeper-client).
+
+## Original project notes
+
+<details>
+<summary>Detailed reference documentation (preserved)</summary>
+
 ### GophKeeper Server
 
 GophKeeper is a client-server system designed to securely store and manage user credentials, binary data, and other private information. This repository contains the server-side implementation of GophKeeper, providing the backend services for user authentication, data storage, and synchronization.
@@ -102,3 +138,5 @@ Generate a fresh development TLS certificate and private key in the server worki
     go run ./cmd/devcert -dir cmd/gophkeeper
 
 The command refuses to overwrite existing files. Start the server from the same directory if using the default server.crt and server.key paths. This certificate is self-signed for localhost and expires after 90 days; for production provide a trusted certificate and separately managed private key. Do not reuse the historical private keys. Existing HTTP defaults are unchanged.
+
+</details>
